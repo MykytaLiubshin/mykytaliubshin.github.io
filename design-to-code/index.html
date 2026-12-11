@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-native design to code</title>
+<meta name="claude:search" content="A walkthrough of an AI-native way of building software: an approved hi-fi prototype becomes a production multi-tenant analytics portal through a fixed loop of decide, plan, build, verify and review with Claude. It shows who decides and who builds at each stage, the key numbers, a timeline and the habits behind it. Reads like a long-form case study or a slide deck set as an article.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e8eef1);--muted:light-dark(#4a5560,#a7b4bc);
+--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#17252c);
+--rule:light-dark(#c9d6dc,#2a3a42);--card:light-dark(#ffffff,#132027)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px);max-width:18ch}
+h2{font-size:clamp(26px,3.4vw,36px);max-width:26ch}
+h3{font-size:20px;line-height:1.2}
+p{margin:.6em 0;max-width:68ch}
+a{color:var(--slate)}
+code{font:14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:var(--panel);padding:1px 5px;border-radius:4px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.panel{background:var(--panel)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:6px 12px;margin-bottom:18px}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:62ch}
+.scroll{overflow-x:auto}
+nav.links{display:flex;gap:6px 18px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:10px max(5vw,16px);font-size:14.5px;background:var(--bg)}
+nav.links a{flex:none;text-decoration:none;color:var(--ink)}
+nav.links a:hover,nav.links a:focus-visible{color:var(--red)}
+@media(min-width:900px){nav.links{position:sticky;top:0;z-index:5}}
+
+/* swimlane */
+.lane{display:grid;grid-template-columns:88px repeat(7,minmax(150px,1fr));min-width:1140px;margin-top:26px;border-top:2px solid var(--ink)}
+.lane>div{padding:12px 12px 14px;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.45}
+.lane .st{font-family:"Source Serif 4",Georgia,serif;font-size:19px;font-weight:600;border-bottom:2px solid var(--ink);position:relative}
+.lane .st span{display:block;font:500 12.5px Inter,sans-serif;color:var(--muted);margin-top:2px}
+.lane .who{font-weight:700;font-size:13.5px;color:var(--muted)}
+.lane .h{background:var(--card)}
+.lane .gate{background:var(--red);color:#fff;font-weight:500}
+.lane .c{background:transparent}
+.lane .loop{grid-column:2 / -1;border-bottom:0;color:var(--slate);font-size:14px;padding-top:10px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin-top:12px}
+.key i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0;border-top:1px solid var(--rule)}
+.figs div{padding:18px 18px 20px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font:600 clamp(32px,4vw,44px)/1 "Source Serif 4",Georgia,serif;color:var(--ink)}
+.figs b.r{color:var(--red)}
+.figs span{display:block;margin-top:8px;font-size:14.5px;color:var(--muted);max-width:30ch}
+
+/* stages */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);padding-block:clamp(26px,3.5vw,48px);border-top:1px solid var(--rule)}
+.stage:first-of-type{border-top:0}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.stage .n{font-size:14px;color:var(--red);font-weight:600;margin-bottom:8px}
+ul{padding-left:1.15em;margin:.5em 0}li{margin:.3em 0;max-width:66ch}
+.box{background:var(--panel);padding:18px 20px}
+.box h3{margin-bottom:6px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;max-width:none}
+.steps li::before{content:counter(s);counter-increment:s;width:28px;height:28px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px}
+.steps{counter-reset:s}
+.steps li.g::before{background:var(--red);color:#fff}
+pre{overflow-x:auto;background:var(--panel);padding:14px 16px;font:13.5px/1.5 ui-monospace,Consolas,monospace;margin:10px 0}
+
+/* cost bar */
+.bar{display:flex;height:34px;margin:12px 0 8px;border:1px solid var(--rule)}
+.bar div{display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+
+/* timeline */
+.tl{list-style:none;padding:0;margin:20px 0 0;border-left:2px solid var(--ink)}
+.tl li{position:relative;padding:0 0 14px 22px;max-width:none;display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px}
+.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;background:var(--bg);border:2px solid var(--ink)}
+.tl li.m::before{background:var(--red);border-color:var(--red)}
+.tl time{font-weight:600;font-size:14.5px}
+@media(max-width:520px){.tl li{grid-template-columns:minmax(0,1fr);gap:0}}
+
+.habits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px}
+.habits div{border-top:2px solid var(--ink);padding:12px 0 18px}
+.habits b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:19px;font-weight:600;margin-bottom:4px}
+.habits p{margin:0;color:var(--muted);font-size:15px}
+footer{font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){nav.links a{transition:color .15s}}
+@media print{
+@page{size:A4;margin:12mm 12mm 14mm}
+:root{color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:10.5pt;line-height:1.5}
+nav.links,.key{display:none}
+.band{padding:14px 0}
+.scroll{overflow:visible}
+h1{font-size:28pt;max-width:none}h2{font-size:17pt;max-width:none}h3{font-size:12pt}
+.lede{font-size:11pt;max-width:none}p,li{max-width:none}
+.lane{min-width:0;grid-template-columns:44px repeat(7,minmax(0,1fr));margin-top:14px}
+.lane>div{font-size:7.6pt;padding:5px 5px 6px;line-height:1.35}
+.lane .st{font-size:10.5pt}.lane .st span{font-size:7pt}.lane .who{font-size:7.5pt}
+.figs b{font-size:22pt}.figs span{font-size:9pt}.figs div{padding:10px 10px 12px 0}
+.stage{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding-block:14px;break-inside:avoid}
+.box{padding:12px 14px}
+pre{font-size:8.5pt;white-space:pre-wrap}
+.tl li,.habits div,.figs div{break-inside:avoid}
+#timeline,#habits{break-inside:avoid}
+.habits b{font-size:12pt}.habits p{font-size:9.5pt}
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<div class="tab">Case study · InsyteHub · 2026</div>
+<h1>AI-native design to code: from an approved prototype to production in about eleven weeks</h1>
+<p class="lede">A white-label, multi-tenant analytics portal (embedded Power BI reports, an AI data chat, role-based access, a data-pipeline console) was built by treating the design as the spec, Claude as the builder, and one fixed loop — decide, plan, build, verify, review — as the guardrail. People make every decision; Claude does the reading, typing and checking.</p>
+
+<div class="scroll" role="region" aria-label="Who does what at each stage" tabindex="0">
+<div class="lane">
+  <div class="st"></div>
+  <div class="st">Design<span>Claude Design</span></div>
+  <div class="st">Port<span>prototype → real app</span></div>
+  <div class="st">Decide<span>2–3 approaches</span></div>
+  <div class="st">Plan<span>phases</span></div>
+  <div class="st">Build<span>one phase at a time</span></div>
+  <div class="st">Verify &amp; review<span>evidence, not belief</span></div>
+  <div class="st">Ship<span>by branch</span></div>
+
+  <div class="who">People</div>
+  <div class="h gate">Approve the hi-fi prototype (version 1.0.2)</div>
+  <div class="h">Set the rule: match the look, keep every working page</div>
+  <div class="h gate">Pick one approach</div>
+  <div class="h gate">Approve the plan, then say "build phase N"</div>
+  <div class="h">Stop or redirect between phases</div>
+  <div class="h gate">Read the Change Map, accept or dismiss findings</div>
+  <div class="h gate">Commit, push, merge, run production changes</div>
+
+  <div class="who">Claude</div>
+  <div class="c">Five-screen prototype plus a handoff spec that stands on its own</div>
+  <div class="c">Turn design tokens into live CSS variables on the real React app</div>
+  <div class="c">Read the code first, then lay out options with one recommendation</div>
+  <div class="c">Goal, "done =", scope out, and stoppable phases with a check each</div>
+  <div class="c">Write the code to the repo's own conventions</div>
+  <div class="c">Type-check, tests, live probes, browser checks; review against 10 goals</div>
+  <div class="c">Record the decision as an ADR; prepare deploy and SQL steps</div>
+
+  <div class="loop">↺ Review findings and new questions go back into the next plan. At epic size, Plan → Review runs as an automated factory with parallel builders.</div>
+</div>
+</div>
+<div class="key"><span><i style="background:var(--red)"></i>Decision gate: nothing moves until a person says so</span><span><i style="background:var(--card);border:1px solid var(--rule)"></i>Person</span></div>
+</div>
+</header>
+
+<nav class="links scroll" aria-label="Sections">
+<a href="/">← Home</a><a href="#numbers">Numbers</a><a href="#design">Design</a><a href="#port">Port</a><a href="#decide">Decide</a><a href="#brief">Agent brief</a><a href="#loop">The loop</a><a href="#verify">Verify</a><a href="#ship">Ship</a><a href="#adr">Decisions</a><a href="#factory">Factory</a><a href="#timeline">Timeline</a><a href="#habits">Habits</a>
+</nav>
+
+<section class="band panel" id="numbers">
+<div class="wrap">
+<h2>What it produced</h2>
+<div class="figs" style="margin-top:20px">
+  <div><b class="r">15 days</b><span>from the first commit to a working build on Azure (25 Jun → 10 Jul 2026)</span></div>
+  <div><b>11 weeks</b><span>to production, followed by a second production environment for demos (September 2026)</span></div>
+  <div><b>5 · 46</b><span>tenants and active users on the live portal</span></div>
+  <div><b>~55</b><span>decisions recorded as ADRs in five weeks (20 frontend, 35 backend)</span></div>
+  <div><b>525</b><span>commits across the frontend (306) and backend (219)</span></div>
+  <div><b class="r">≈ $16</b><span>API cost for the factory to build one six-task epic across two repos</span></div>
+</div>
+</div>
+</section>
+
+<main class="band">
+<div class="wrap">
+
+<section class="stage" id="design">
+<div>
+<div class="n">Stage 1 · Design</div>
+<h2>Start from an approved design, not a ticket</h2>
+<p>The product was designed first in Claude Design as a working hi-fi prototype: five screens (sign-in, report viewer, AI chat as drawer and full page, administration, access denied), real copy, real interactions, and a live white-label palette editor. It went through versions until stakeholders approved one.</p>
+<p>The key artefact is the <b>handoff spec</b> that ships with the prototype. It is written so the app can be built without the original conversation.</p>
+</div>
+<div class="box">
+<h3>What the handoff spec pins down</h3>
+<ul>
+<li><b>Tokens:</b> every colour, font, radius, spacing, shadow and width, by name.</li>
+<li><b>Screens and states:</b> layout, copy, what each button does, the app's state shape.</li>
+<li><b>Theming maths:</b> four brand colours drive everything; darker shades and readable text colour are derived.</li>
+<li><b>Gotchas:</b> for example, the sidebar width must be set with <code>flex-basis</code>, not <code>width</code>.</li>
+<li><b>Do not port:</b> the prototype runtime and the screen switcher are mock-only.</li>
+<li><b>Real sources to wire:</b> Entra sign-in, Power BI Embedded, per-tenant branding.</li>
+</ul>
+</div>
+</section>
+
+<section class="stage" id="port">
+<div>
+<div class="n">Stage 2 · Port</div>
+<h2>Port the look onto real code, and keep what already works</h2>
+<p>The prototype is read for intent, never copied. Claude re-skinned the existing React + TypeScript app to the design: tokens became CSS variables, so every existing class re-themed at once, and palette and language switch live.</p>
+<p>The rule "it must work as well as before" decided the order: working pages (report embedding and the rest) were re-skinned; mock-only screens were deferred until the real feature behind them existed.</p>
+</div>
+<div class="box">
+<h3>The security rule behind the look</h3>
+<p>The prototype shows a 403 screen when a role lacks a module. In the real app the <b>server is the authorization boundary</b>:</p>
+<ul>
+<li>The sign-in token carries only who you are and your tenant.</li>
+<li>Roles and permissions load from the database on every request, so a change applies at once.</li>
+<li>The frontend only mirrors those grants to hide what you cannot use.</li>
+<li>Each tenant's reports come from its own dataset, so even hand-written queries cannot cross tenants.</li>
+</ul>
+</div>
+</section>
+
+<section class="stage" id="decide">
+<div>
+<div class="n">Stage 3 · Decide</div>
+<h2>Turn documents into decisions before writing code</h2>
+<p>The brief, the epic and the product spec did not agree. Claude extracted the decisions each one implied, flagged where the build would diverge, and put the open choices to the product owner.</p>
+</div>
+<div class="box">
+<h3>Choices made this way</h3>
+<ul>
+<li>Build multi-tenant from the start, ahead of the spec's single-customer first version.</li>
+<li>Separate each tenant's data physically (its own dataset), not by filters alone.</li>
+<li>Roles managed in the portal and assigned per user.</li>
+<li>Sign-in by Microsoft SSO <i>and</i> invite-only password accounts.</li>
+</ul>
+</div>
+</section>
+
+<section class="stage" id="brief">
+<div>
+<div class="n">Stage 4 · Agent brief</div>
+<h2>Give the agent a job description, not a prompt</h2>
+<p>A standing brief turns Claude into the project's lead engineer. It holds what a new hire would need on day one, and it is kept up to date as rules change.</p>
+<p>Short rules learned along the way ("diagnose means analysis only", "never commit without asking", "plain English") are kept as memory and apply in every session.</p>
+</div>
+<div class="box">
+<h3>The brief's sections</h3>
+<ul>
+<li><b>Product model:</b> one Microsoft directory is one tenant; how sign-in, roles and modules fit.</li>
+<li><b>Invariants:</b> six things that must never break, such as "no permissions in the token".</li>
+<li><b>Conventions:</b> config, routing, UI library, translations.</li>
+<li><b>How you work:</b> research first, root cause, plan then act.</li>
+<li><b>Guardrails:</b> secrets, git, what needs a human yes.</li>
+<li><b>Definition of done:</b> works, verified, in scope, reported plainly.</li>
+</ul>
+</div>
+</section>
+
+<section class="stage" id="loop">
+<div>
+<div class="n">Stage 5 · The loop</div>
+<h2>Analyse, choose, plan in phases, build one phase at a time</h2>
+<p>Every task, from a bug to an epic, goes through the same commands. Each one is a saved skill, so the behaviour is the same every time.</p>
+<p>A phased plan is a planning artefact, not a build: Claude writes it and stops. Each phase leaves the system working, so work can pause between phases.</p>
+</div>
+<div>
+<ol class="steps">
+<li><span><code>/analyze-task</code>: read the ticket and the code, ask what is unclear, offer 2–3 approaches with one recommendation.</span></li>
+<li class="g"><span>A person picks the approach.</span></li>
+<li><span><code>/make-phased-plan</code>: goal, "done =", scope out, then numbered phases, each naming its files and its check.</span></li>
+<li class="g"><span>A person approves it and says "build phase N".</span></li>
+<li><span>Build that phase, then run its check.</span></li>
+<li><span><code>/verify</code>: walk each acceptance criterion as pass, fail or blocked, with the command output as proof.</span></li>
+<li><span><code>/review-task</code>: review against goals G1–G10; <code>/re-review</code> after fixes.</span></li>
+<li class="g"><span>A person commits and opens the merge request.</span></li>
+</ol>
+<pre>Goal: Add rate limiting to the public API.
+Done =: over N requests/min per IP returns 429; configurable; tested.
+Scope out: limits across several servers.
+
+Phase 1 — Config: settings and defaults. Verify: app starts.
+Phase 2 — Limiter: in-memory window. Verify: burst returns 429.
+Phase 3 — Tests: under, over, reset. Verify: test run.</pre>
+</div>
+</section>
+
+<section class="stage" id="verify">
+<div>
+<div class="n">Stage 6 · Verify</div>
+<h2>Prove it on the running system</h2>
+<p>"Done" needs a command run in the same session, with its output. Guesses are not allowed: diagnose from logs before changing anything.</p>
+</div>
+<div class="box">
+<h3>The checks</h3>
+<ul>
+<li><b>Before deploy:</b> type-check, build, backend import check, tests.</li>
+<li><b>Live probes:</b> health, CORS answers, a dummy sign-in to prove the database is reachable, every new endpoint refusing an anonymous call.</li>
+<li><b>In the browser:</b> Claude drives the app in its own browser pane, with a test session, then repeats the check on the deployed site.</li>
+<li><b>From the logs:</b> caught a mistyped database name, a serverless database waking up too slowly, and a server error that the browser reported as a CORS error.</li>
+</ul>
+</div>
+</section>
+
+<section class="stage" id="ship">
+<div>
+<div class="n">Stage 7 · Ship</div>
+<h2>Ship by branch, with people holding the keys</h2>
+<p>Infrastructure is Terraform; images are built in the cloud; each environment is an App Service pulling its branch's image. Development, demo and production each have their own branch, and CI builds whichever branch changed.</p>
+</div>
+<div class="box">
+<h3>What stays human</h3>
+<ul>
+<li>Commits, pushes and merges. A hook blocks <code>git commit</code> for agents.</li>
+<li>Production SQL and cloud changes: Claude writes the script and the check query; a person runs them.</li>
+<li>Anything that cannot be undone, or that others will see.</li>
+</ul>
+</div>
+</section>
+
+<section class="stage" id="adr">
+<div>
+<div class="n">Stage 8 · Decisions</div>
+<h2>Record every decision taken</h2>
+<p>Every decision becomes an ADR in one log per repo: context, decision, the alternatives and why they were rejected, consequences. Decisions are superseded, never edited. Once the practice started (6 Nov 2026), about 55 were recorded in five weeks.</p>
+</div>
+<div class="box">
+<h3>Why it pays</h3>
+<ul>
+<li>The next session, human or agent, reads why the code is the way it is.</li>
+<li>Reviewers check a change against past decisions, not taste.</li>
+<li>A rejected option does not come back every month.</li>
+</ul>
+</div>
+</section>
+
+<section class="stage" id="factory">
+<div>
+<div class="n">Stage 9 · Scale</div>
+<h2>At epic size, the loop becomes a factory</h2>
+<p>For a six-task epic (a data-pipeline console with six tabs across frontend and backend), the same loop runs as one workflow: a spec, an approved plan with a file budget, parallel builders in separate git worktrees, a refactor pass that writes a Change Map for reviewers, a reviewer and a security reviewer side by side, and a fix round only for medium or worse findings. Every run is measured.</p>
+<p>The factory is public as a template: <a href="https://github.com/MykytaLiubshin/claude-code-factory-template">claude-code-factory-template</a>.</p>
+</div>
+<div>
+<div class="box">
+<h3>Where one epic's ≈ $16 went</h3>
+<div class="bar" role="img" aria-label="Implementation 46 percent, review and re-review 36 percent, fix round 12 percent, refactoring 5 percent">
+<div style="width:46%;background:var(--slate)">46%</div>
+<div style="width:36%;background:var(--ink);color:var(--bg)">36%</div>
+<div style="width:12%;background:var(--red)">12%</div>
+<div style="width:6%;background:#8a9aa3"></div>
+</div>
+<div class="legend"><span><i style="background:var(--slate)"></i>Build 46%</span><span><i style="background:var(--ink)"></i>Review and re-review 36%</span><span><i style="background:var(--red)"></i>Fix round 12%</span><span><i style="background:#8a9aa3"></i>Refactor 5%</span></div>
+<p style="font-size:15px;margin-top:14px">Measuring drove the next changes: 40% of the cost was agents re-reading their own context, and an agent without a fixed tool list started at 56–60k tokens instead of about 10k, so every agent got one; a second full review cost 120k–170k tokens, so it became a re-check of the fixes only.</p>
+</div>
+</div>
+</section>
+
+</div>
+</main>
+
+<section class="band panel" id="timeline">
+<div class="wrap">
+<h2>Timeline, 2026</h2>
+<ol class="tl">
+<li class="m"><time>25 Jun</time><span>First commit.</span></li>
+<li><time>1 Jul</time><span>Approved prototype (v1.0.2) ported onto the React app: theme, sidebar, sign-in.</span></li>
+<li><time>8 Jul</time><span>Multi-tenant sign-in with roles loaded from the database.</span></li>
+<li class="m"><time>10 Jul</time><span>First build live on Azure, deployed with Terraform.</span></li>
+<li><time>23 Jul</time><span>CI pipelines for both repos.</span></li>
+<li><time>12 Aug</time><span>"View as": admins see the portal as another user, read-only.</span></li>
+<li><time>2 Sep</time><span>Invite-only password accounts next to SSO: invite, reset, verify, lockout.</span></li>
+<li class="m"><time>10 Sep</time><span>Production release; a demo environment follows in September.</span></li>
+<li><time>17 Sep</time><span>First version of the AI chat that answers questions over each tenant's own data.</span></li>
+<li><time>26 Oct</time><span>Data-pipeline console begins: permissions, gated API, audit trail.</span></li>
+<li><time>27 Nov</time><span>The AI factory's first version, measured on a real epic.</span></li>
+<li><time>9 Dec</time><span>All six console tabs built through the factory and sent for review.</span></li>
+<li class="m"><time>11 Dec</time><span>ETL Management, the data-pipeline console, live in production.</span></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="habits">
+<div class="wrap">
+<h2>The habits that make it work</h2>
+<div class="habits" style="margin-top:20px">
+<div><b>Read before writing</b><p>Open the actual file, model and route; match the code around it.</p></div>
+<div><b>Decide, then build</b><p>Options with one recommendation; a person picks; only then code.</p></div>
+<div><b>Diagnose is not change</b><p>Asked to diagnose, the agent analyses and edits nothing.</p></div>
+<div><b>Evidence over confidence</b><p>Every "done" comes with the output that proves it.</p></div>
+<div><b>The server decides access</b><p>The interface mirrors permissions; it never grants them.</p></div>
+<div><b>Measure the machine</b><p>Tokens, minutes and reviewer precision per run decide what to cut next.</p></div>
+</div>
+<footer style="margin-top:28px">Numbers are from the project's git history, ADR logs and live database counts. Customer names are left out on purpose.</footer>
+</div>
+</section>
+
+</body>
+</html>

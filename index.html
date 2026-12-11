@@ -1,135 +1,146 @@
 <!DOCTYPE html>
-<html>
-    
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <link rel="stylesheet" href="styles/base.css">
-    <title>NiketaScript</title>
-  </head>
-  <body>
-    <div id="nav_one"></div>
-    <div></div>
-    <div class="grid">
-      <div id="your_email" class="c2"></div>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mykyta Liubshyn</title>
+<meta name="description" content="Mykyta Liubshyn: full-stack engineer building multi-tenant analytics products on Azure, and the AI tooling that builds them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e8eef1);--muted:light-dark(#4a5560,#a7b4bc);
+--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#17252c);
+--rule:light-dark(#c9d6dc,#2a3a42)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:18px}
+h3{font-size:21px;line-height:1.2}
+p{margin:.5em 0;max-width:68ch}
+a{color:var(--slate)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.panel{background:var(--panel)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:6px 12px;margin-bottom:18px}
+.role{font-size:clamp(19px,2vw,23px);color:var(--muted);margin-top:12px;max-width:48ch}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.links a{display:inline-block;padding:10px 16px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:44px}
+.links a.main{background:var(--ink);color:var(--bg)}
+.links a:hover{border-color:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));border-top:1px solid var(--rule)}
+.figs div{padding:16px 16px 18px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font:600 clamp(30px,3.6vw,40px)/1 "Source Serif 4",Georgia,serif}
+.figs b.r{color:var(--red)}
+.figs span{display:block;margin-top:8px;font-size:14.5px;color:var(--muted);max-width:30ch}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 36px}
+.proj article{border-top:2px solid var(--ink);padding:14px 0 22px}
+.proj p{color:var(--muted);font-size:15.5px}
+.proj .go{font-weight:600;font-size:15px}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 32px;border-top:2px solid var(--ink);padding-top:14px}
+@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr)}}
+.job .when{font-weight:600;color:var(--muted)}
+ul{padding-left:1.15em;margin:.4em 0}li{margin:.3em 0;max-width:70ch}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{width:190px;font-weight:600}
+@media(max-width:600px){th{width:120px}}
+footer{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
 
-          <!-- TOP -->
-        <!-- Notation style : 
-          image id, src
-                class, events, styles-->
-                 <div class="overlapper c2 modal-backdrop" id="overlapper">
-          <div class="grid"> 
-          <img src="static/top_message.png"
-              class="top-message c2">
-              <p class="c2 red_small">
-                Thank you for downloading our template!
-              </p>
-              <p class="c2 grey-smaller ">
-                Hope you will enjoy it! Check also our site
-              </p>
-              <img src="static/button-red.png"
-              class="c2 red-button"
-              onclick="drop()">www.simu.co</button>
+<header class="band">
+<div class="wrap">
+<div class="tab">Full-stack and AI engineer</div>
+<h1>Mykyta Liubshyn</h1>
+<p class="role">I build multi-tenant analytics products end to end, in Python and React on Azure, and the AI tooling that builds them.</p>
+<div class="links">
+<a class="main" href="files/AI-native-design-to-code.pdf">Case study (PDF)</a>
+<a href="design-to-code/">Design-to-code walkthrough</a>
+<a href="https://github.com/MykytaLiubshin/claude-code-factory-template">AI factory on GitHub</a>
+<a href="https://github.com/MykytaLiubshin">GitHub profile</a>
+</div>
+</div>
+</header>
 
-            </div>
-        </div> 
+<section class="band panel" aria-labelledby="h-num">
+<div class="wrap">
+<h2 id="h-num">Results</h2>
+<div class="figs">
+<div><b class="r">15 days</b><span>from first commit to a working build on Azure</span></div>
+<div><b>About 11 weeks</b><span>from first commit to production</span></div>
+<div><b>5 · 46</b><span>customer tenants and active users across two production environments</span></div>
+<div><b>37,498</b><span>pipeline runs of 120 data pipelines in a year, managed from the portal</span></div>
+<div><b class="r">≈ $16</b><span>API cost for the AI factory to build a six-task epic across two repos</span></div>
+<div><b>About 55</b><span>architecture decisions recorded in five weeks</span></div>
+</div>
+</div>
+</section>
 
-<!-- FORM BEGIN -->
+<section class="band" aria-labelledby="h-proj">
+<div class="wrap">
+<h2 id="h-proj">Projects</h2>
+<div class="proj">
+<article>
+<h3>White-label analytics portal</h3>
+<p>Multi-tenant portal giving customers' staff licence-free access to their Power BI reports. FastAPI and React on Azure: Microsoft SSO plus invite-only accounts, permissions read from the database on every request, a tenant admin role, a read-only "View as" mode, live white-label theming, Terraform and CI per environment.</p>
+</article>
+<article>
+<h3>AI data chat</h3>
+<p>A per-tenant chat that answers questions over each customer's own data, through Microsoft Fabric data agents and the Model Context Protocol, with a switchable Azure AI Foundry orchestrator and per-tenant credential isolation.</p>
+</article>
+<article>
+<h3>ETL Management console</h3>
+<p>Portal pages to run the company's data pipelines without engineering help: jobs, schedules, run history, retry policies, subscriptions and credentials, with view, run and manage permissions and an audit trail. Live in production since 11 Dec 2026.</p>
+</article>
+<article>
+<h3>AI factory for Claude Code</h3>
+<p>Turns an approved plan into reviewed code: parallel builders in git worktrees, a refactor pass, code and security reviewers, a fix round for real findings, and cost metrics on every run.</p>
+<a class="go" href="https://github.com/MykytaLiubshin/claude-code-factory-template">Open-source template →</a>
+</article>
+<article>
+<h3>AI-native design to code</h3>
+<p>The method behind it all: design first, people make every decision, Claude builds, and every "done" comes with proof.</p>
+<a class="go" href="design-to-code/">Read the walkthrough →</a>
+</article>
+</div>
+</div>
+</section>
 
-        <div class="overlapper modal-backdrop" id="overlapper-hider" style="display: none;"  >
-            <form name="emailform" id="overlapper-form">
-              <div class="grid"> 
-                <img src="static/top_message.png"
-              class="top-message c2">
-                <input type="text" class="form-control c2" placeholder="Input your email here to recieve further data" id="inputter" value=""
-                aria-label="Emal" aria-describedby="basic-addon1">
-                <button type="button" type="submit" onclick="submForm()" class="c2 submit btn btn-success">Sumbit</button>
-            </div>
-      </form>
+<section class="band panel" aria-labelledby="h-exp">
+<div class="wrap">
+<h2 id="h-exp">Experience</h2>
+<div class="job">
+<div class="when">Apr 2025 – present</div>
+<div>
+<h3>InsyteHub</h3>
+<ul>
+<li>Built the customer analytics portal from an approved Claude Design prototype to production, and run it across development, demo and production environments.</li>
+<li>Added the AI data chat and the ETL Management console on top of it.</li>
+<li>Added chain runs, a "Run now" rule and wait limits to the in-house pipeline scheduler (Python, asyncio, SQL Server).</li>
+<li>Built and measured an AI build-and-review pipeline for Claude Code, then published it as a template.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
 
-<!-- FORM END -->
-
-      <!-- TOP SLIDE -->
-      
-        </div>
-          <div class="d-flex justify-content-between c2 bright over" style="margin-left: 10vw;">
-            <img src="./static/top/intell.png" 
-              height="24" width="44" class="mx-5 my-5" >
-            <img src="./static/top/faun.png" 
-              height="34" width="72" class="mx-5 my-5" >
-            <img src="./static/top/search.png" 
-              height="33" width="33" class="mx-5 my-5">
-          </div>
-          <img src="static/top/text_1.png"
-            class="c2 central_text_image over bright opac_6">
-          <img src="static/top/3_bar.png"
-            class="c2 bar">
-          <p class="c2 over button-img bright_150" onclick="show()
-            "> view more </p>
-
-          <img  id="#top" src="static/top/photo.png"
-            class="c2 full bright opac_8">
-          <img src="static/top/bg2.png" 
-            class="c2 full bright opac_3">
-            
-
-          <!-- ABOUT US -->
-
-      <div class="c4" id="about_us">
-          <img src="static/about_us/bg.png">
-      </div>
-      <img src="static/about_us/text/abt.png"
-          class="c3 abt_text">
-      <img src="static/about_us/butt_onn.png"
-          class="c3 second_button" onclick="show()" over style="z-index: 3;">
-      <img src="static/about_us/photo.png"
-            class="c3 mt-40 that_guy_photo">
-
-
-          <!-- OUR NEW VID -->
-
-
-        <div id="nav_two" class="c5"></div>
-        <img id="our_new_vid"
-            src="static/our_new_vid/new_vid_top.png"
-            class="tp c5"  >
-        <img src="static/our_new_vid/player.png"
-            class="c5 player">
-        <p class="c5 new_vid_text over">
-          <b> OUR NEWEST VIDEO </b>
-        </p>
-        <p class="c5 lower_paragraph over">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent in augue interdum risus fermentum facilisis. Donec nec sodales mi. 
-        </p>
-        <div class="flex c5 four_images dark">
-          <img src="static/our_new_vid/1.png" class="small_square_image c5" >
-          <img src="static/our_new_vid/2.png" class="small_square_image c5" >
-          <img src="static/our_new_vid/3.png" class="small_square_image c5" >
-          <img src="static/our_new_vid/4.png" class="small_square_image c5" >
-        </div>
-
-
-          <!-- BOTTOM -->
-
-        <img id="bottom" src="static/bottom/bottom_photo.png"
-            class="bottom_top c6" >
-        <img src="static/bottom/footer.png"
-            class="footer c6" >
-        <p class="c6 over bottom_text">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent in augue interdum risus fermentum facilisis. Donec nec sodales mi. 
-        </p>
-        <img src="static/bottom/want_to_hire.png"
-            class="c6 want_to_hire"    
-            >
-        <img src="static/bottom/contact_with.png"
-            class="c6 button_bottom over"
-            onclick="show()">
-            
-      </div>
-    </div>
-    <script src="scripts/scripts.js"></script>
+<section class="band" aria-labelledby="h-stack">
+<div class="wrap">
+<h2 id="h-stack">Stack</h2>
+<table>
+<tr><th>Backend</th><td>Python, FastAPI, SQLAlchemy, Pydantic, asyncio, pytest</td></tr>
+<tr><th>Frontend</th><td>TypeScript, React 18, Vite, Redux Toolkit, Tailwind CSS, MSAL, Vitest</td></tr>
+<tr><th>Data</th><td>Azure SQL and SQL Server, Power BI Embedded, Microsoft Fabric</td></tr>
+<tr><th>Cloud and delivery</th><td>Azure App Service, Container Registry, Microsoft Entra ID, Microsoft Graph, Terraform, Docker, GitLab CI</td></tr>
+<tr><th>AI</th><td>Claude Code (agents, skills, hooks, workflows), Claude Design, Model Context Protocol, Azure AI Foundry, Azure OpenAI</td></tr>
+</table>
+<footer style="margin-top:32px">© 2026 Mykyta Liubshyn · <a href="https://github.com/MykytaLiubshin/mykytaliubshin.github.io">Source</a></footer>
+</div>
+</section>
 
 </body>
 </html>
