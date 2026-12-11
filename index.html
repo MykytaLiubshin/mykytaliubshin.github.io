@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mykyta Liubshyn</title>
 <meta name="description" content="Mykyta Liubshyn: full-stack engineer building multi-tenant analytics products on Azure, and the AI tooling that builds them.">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -25,6 +26,10 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto}
 .panel{background:var(--panel)}
 .tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:6px 12px;margin-bottom:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,4vw,56px);align-items:center}
+.photo{display:block;width:clamp(200px,24vw,290px);height:auto;border:2px solid var(--ink);border-radius:14px;box-shadow:12px 14px 0 color-mix(in srgb,var(--slate) 30%,transparent)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.photo{width:min(260px,70vw);order:-1}}
+.brand{display:flex;align-items:center;gap:clamp(14px,2vw,22px)}.mark{flex:none;width:clamp(56px,7vw,76px);height:auto}
 .role{font-size:clamp(19px,2vw,23px);color:var(--muted);margin-top:12px;max-width:48ch}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .links a{display:inline-block;padding:10px 16px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:44px}
@@ -53,9 +58,10 @@ footer{font-size:14px;color:var(--muted)}
 <body>
 
 <header class="band">
-<div class="wrap">
+<div class="wrap hero">
+<div>
 <div class="tab">Full-stack and AI engineer</div>
-<h1>Mykyta Liubshyn</h1>
+<div class="brand"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" style="fill:var(--ink)"/><path d="M13 47V17l15 19 15-19v30" fill="none" style="stroke:var(--bg)" stroke-width="6" stroke-linecap="square"/><path d="M43 47h10" fill="none" style="stroke:var(--red)" stroke-width="6" stroke-linecap="square"/></svg><h1>Mykyta Liubshyn</h1></div>
 <p class="role">I build multi-tenant analytics products end to end, in Python and React on Azure, and the AI tooling that builds them.</p>
 <div class="links">
 <a class="main" href="files/AI-native-design-to-code.pdf">Case study (PDF)</a>
@@ -63,6 +69,8 @@ footer{font-size:14px;color:var(--muted)}
 <a href="https://github.com/MykytaLiubshin/claude-code-factory-template">AI factory on GitHub</a>
 <a href="https://github.com/MykytaLiubshin">GitHub profile</a>
 </div>
+</div>
+<img class="photo" src="files/photo.jpg" width="600" height="600" alt="Mykyta Liubshyn">
 </div>
 </header>
 
